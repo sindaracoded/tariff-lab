@@ -2,9 +2,9 @@
 
 ### An interactive exploration of tariffs, international trade, and economic policy.
 
-𓂃 **Tariff Lab** is an interactive economics project exploring how tariff policies shape domestic markets, influence international trade and distribute economic costs and benefits.
+𓂃 **Tariff Lab** is an interactive economics project exploring how tariff policies shape domestic markets, influence international trade, and distribute economic costs and benefits.
 
-Through an interactive simulation, users can experiment with tariff levels and examine their effects on domestic prices, imports, consumers, producers and government revenue.
+Through an interactive simulation, users can experiment with tariff levels and examine their effects on domestic prices, imports, consumers, producers, and government revenue.
 
 **Explore the project:** [Tariff Lab](https://tarifflab.netlify.app)
 
@@ -44,7 +44,7 @@ Tariff Lab explores several foundational concepts in international economics:
 
 I created Tariff Lab to make economic policy more tangible and accessible through interactive experimentation.
 
-I am particularly interested in the intersection of economics, international trade and public policy, and how government decisions shape markets, industries and everyday economic outcomes.
+I am particularly interested in the intersection of economics, international trade, and public policy, and how government decisions shape markets, industries, and everyday economic outcomes.
 
 ## § Project Details
 
@@ -53,7 +53,7 @@ I am particularly interested in the intersection of economics, international tra
 | Project | Tariff Lab |
 | Category | Economics / International Trade |
 | Format | Interactive Web Application |
-| Status | [In development / Completed] |
+| Status | [Completed] |
 | Live Demo | [tarifflab.netlify.app](https://tarifflab.netlify.app) |
 
 ## ⟡ Disclaimer
