@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simulation — Tariff Lab</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="simulation-page">
+
+    <!-- =========================================
+         NAVIGATION
+    ========================================== -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            tariff lab<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#how-it-works">How It Works</a>
+            <a href="simulation.html" class="active">Simulation</a>
+            <a href="index.html#research">Research</a>
+        </div>
+
+        <a href="#experiment" class="nav-button">
+            Enter Lab <span>↗</span>
+        </a>
+
+    </nav>
+
+
+    <!-- =========================================
+         EXPERIMENT HERO
+    ========================================== -->
+
+    <header class="simulation-hero" id="experiment">
+
+        <div class="simulation-hero-top">
+
+            <span class="section-label">
+                POLICY EXPERIMENT 001
+            </span>
+
+            <span class="experiment-status">
+                <i></i> MODEL ACTIVE
+            </span>
+
+        </div>
+
+
+        <div class="simulation-hero-grid">
+
+            <div class="simulation-title">
+
+                <p class="simulation-kicker">
+                    THE TARIFF EXPERIMENT
+                </p>
+
+                <h1>
+                    What happens<br>
+                    when you put<br>
+                    <em>a price</em> on trade?
+                </h1>
+
+                <p class="simulation-intro">
+                    Adjust the tariff and watch the domestic market respond.
+                    Prices, production, imports and government revenue all
+                    move as the policy changes.
+                </p>
+
+                <div class="hand-note">
+                    move the slider →<br>
+                    watch the economy change.
+                </div>
+
+            </div>
+
+
+            <div class="experiment-sticker">
+
+                <div class="sticker-inner">
+                    <span>TURN</span>
+                    <strong>TRADE</strong>
+                    <span>INTO A</span>
+                    <strong>POLICY</strong>
+                    <span>EXPERIMENT</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         TICKER
+    ========================================== -->
+
+    <div class="ticker simulation-ticker">
+
+        <div class="ticker-track">
+
+            <span>TARIFFS</span>
+            <b>✦</b>
+
+            <span>IMPORTS</span>
+            <b>✦</b>
+
+            <span>PRICES</span>
+            <b>✦</b>
+
+            <span>PRODUCERS</span>
+            <b>✦</b>
+
+            <span>CONSUMERS</span>
+            <b>✦</b>
+
+            <span>WELFARE</span>
+            <b>✦</b>
+
+            <span>DEADWEIGHT LOSS</span>
+            <b>✦</b>
+
+            <span>TARIFFS</span>
+            <b>✦</b>
+
+            <span>IMPORTS</span>
+            <b>✦</b>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         MAIN EXPERIMENT
+    ========================================== -->
+
+    <main class="experiment-main">
+
+
+        <!-- =====================================
+             01 — SET THE POLICY
+        ====================================== -->
+
+        <section class="control-section">
+
+            <div class="section-number">
+                <span>01</span>
+                <p>SET THE POLICY</p>
+            </div>
+
+
+            <div class="control-layout">
+
+
+                <!-- LEFT SIDE -->
+
+                <div class="control-copy">
+
+                    <p class="mono-label">
+                        TARIFF RATE
+                    </p>
+
+                    <div class="tariff-big">
+                        <span id="tariffValue">0</span>
+                        <small>%</small>
+                    </div>
+
+                    <h2>
+                        How much should<br>
+                        imported goods cost?
+                    </h2>
+
+                    <p>
+                        A tariff is a tax placed on imported goods.
+                        Move the slider to change the tariff rate and
+                        see how the simplified domestic market responds.
+                    </p>
+
+                    <button
+                        class="reset-button"
+                        id="resetSimulation"
+                        type="button"
+                    >
+                        RESET EXPERIMENT <span>↺</span>
+                    </button>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div class="slider-panel">
+
+                    <div class="slider-heading">
+
+                        <span>
+                            0% — NO TARIFF
+                        </span>
+
+                        <span>
+                            50% — HIGH TARIFF
+                        </span>
+
+                    </div>
+
+
+                    <!-- IMPORTANT:
+                         This is the actual interactive slider.
+                    -->
+
+                    <div class="slider-wrap">
+
+                        <input
+                            type="range"
+                            id="tariffSlider"
+                            name="tariff"
+                            min="0"
+                            max="50"
+                            step="1"
+                            value="0"
+                            aria-label="Tariff rate"
+                        >
+
+                        <div class="slider-scale">
+
+                            <span>0</span>
+                            <span>10</span>
+                            <span>20</span>
+                            <span>30</span>
+                            <span>40</span>
+                            <span>50</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="slider-question">
+
+                        <span class="question-mark">
+                            ?
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Try 10%, 25%, then 50%.
+                            </strong>
+
+                            <p>
+                                The point isn't to find a magic number.
+                                It's to see the trade-offs change.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             02 — LIVE RESULTS
+        ====================================== -->
+
+        <section class="results-section">
+
+            <div class="results-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        02 / LIVE RESULTS
+                    </span>
+
+                    <h2>
+                        The market<br>
+                        responds.
+                    </h2>
+
+                </div>
+
+                <p id="policyMessage">
+                    No tariff. Domestic consumers can buy at the world price.
+                </p>
+
+            </div>
+
+
+            <div class="results-grid">
+
+
+                <!-- PRICE -->
+
+                <article class="result-card result-price">
+
+                    <div class="result-top">
+                        <span>DOMESTIC PRICE</span>
+                        <span>01</span>
+                    </div>
+
+                    <div
+                        class="result-number"
+                        id="price"
+                    >
+                        $100
+                    </div>
+
+                    <p>
+                        The price domestic consumers face
+                        after the tariff is applied.
+                    </p>
+
+                    <div class="result-arrow">
+                        ↑
+                    </div>
+
+                </article>
+
+
+                <!-- PRODUCTION -->
+
+                <article class="result-card result-production">
+
+                    <div class="result-top">
+                        <span>DOMESTIC PRODUCTION</span>
+                        <span>02</span>
+                    </div>
+
+                    <div
+                        class="result-number"
+                        id="production"
+                    >
+                        400 units
+                    </div>
+
+                    <p>
+                        Units produced by domestic firms
+                        under the new price.
+                    </p>
+
+                    <div class="result-arrow">
+                        ↑
+                    </div>
+
+                </article>
+
+
+                <!-- IMPORTS -->
+
+                <article class="result-card result-imports">
+
+                    <div class="result-top">
+                        <span>IMPORTS</span>
+                        <span>03</span>
+                    </div>
+
+                    <div
+                        class="result-number"
+                        id="imports"
+                    >
+                        600 units
+                    </div>
+
+                    <p>
+                        Imported units remaining after
+                        domestic production and demand.
+                    </p>
+
+                    <div class="result-arrow">
+                        ↓
+                    </div>
+
+                </article>
+
+
+                <!-- REVENUE -->
+
+                <article class="result-card result-revenue">
+
+                    <div class="result-top">
+                        <span>GOVERNMENT REVENUE</span>
+                        <span>04</span>
+                    </div>
+
+                    <div
+                        class="result-number"
+                        id="revenue"
+                    >
+                        $0
+                    </div>
+
+                    <p>
+                        Revenue collected from the tariff
+                        on imported units.
+                    </p>
+
+                    <div class="result-arrow">
+                        ↑
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             03 — READ THE MARKET
+        ====================================== -->
+
+        <section class="market-section">
+
+            <div class="section-number">
+
+                <span>03</span>
+                <p>READ THE MARKET</p>
+
+            </div>
+
+
+            <div class="market-header">
+
+                <div>
+
+                    <p class="mono-label">
+                        AT A GLANCE
+                    </p>
+
+                    <h2>
+                        Follow the<br>
+                        <span>trade-off.</span>
+                    </h2>
+
+                </div>
+
+
+                <p>
+                    The tariff doesn't affect just one group.
+                    It changes the relationship between consumers,
+                    producers, imports and the state.
+                </p>
+
+            </div>
+
+
+            <div class="market-board">
+
+                <div class="market-board-header">
+
+                    <span>
+                        DOMESTIC MARKET RESPONSE
+                    </span>
+
+                    <span>
+                        CURRENT TARIFF:
+                        <strong id="boardTariff">0%</strong>
+                    </span>
+
+                </div>
+
+
+                <div class="market-bars">
+
+
+                    <!-- PRICE -->
+
+                    <div class="market-row">
+
+                        <div class="market-label">
+
+                            <span>
+                                CONSUMER PRICE
+                            </span>
+
+                            <small>
+                                WORLD PRICE → DOMESTIC PRICE
+                            </small>
+
+                        </div>
+
+
+                        <div class="bar-track">
+
+                            <div
+                                class="bar bar-price"
+                                id="priceBar"
+                                style="width: 20%;"
+                            ></div>
+
+                        </div>
+
+
+                        <strong id="priceBarValue">
+                            $100
+                        </strong>
+
+                    </div>
+
+
+                    <!-- PRODUCTION -->
+
+                    <div class="market-row">
+
+                        <div class="market-label">
+
+                            <span>
+                                DOMESTIC PRODUCTION
+                            </span>
+
+                            <small>
+                                BASE → CURRENT
+                            </small>
+
+                        </div>
+
+
+                        <div class="bar-track">
+
+                            <div
+                                class="bar bar-production"
+                                id="productionBar"
+                                style="width: 40%;"
+                            ></div>
+
+                        </div>
+
+
+                        <strong id="productionBarValue">
+                            400
+                        </strong>
+
+                    </div>
+
+
+                    <!-- IMPORTS -->
+
+                    <div class="market-row">
+
+                        <div class="market-label">
+
+                            <span>
+                                IMPORTS
+                            </span>
+
+                            <small>
+                                OPEN TRADE → CURRENT
+                            </small>
+
+                        </div>
+
+
+                        <div class="bar-track">
+
+                            <div
+                                class="bar bar-imports"
+                                id="importsBar"
+                                style="width: 60%;"
+                            ></div>
+
+                        </div>
+
+
+                        <strong id="importsBarValue">
+                            600
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             04 — WHO FEELS IT?
+        ====================================== -->
+
+        <section class="stakeholders-section">
+
+            <div class="section-number">
+
+                <span>04</span>
+                <p>WHO FEELS IT?</p>
+
+            </div>
+
+
+            <div class="stakeholders-intro">
+
+                <h2>
+                    Every policy<br>
+                    has a <em>trade-off.</em>
+                </h2>
+
+                <p>
+                    A tariff can help one group while creating costs
+                    somewhere else. The model is deliberately simple:
+                    the goal is to make those relationships visible.
+                </p>
+
+            </div>
+
+
+            <div class="stakeholder-grid">
+
+
+                <!-- CONSUMERS -->
+
+                <article class="stakeholder-card consumer-card">
+
+                    <div class="stakeholder-number">
+                        01
+                    </div>
+
+                    <div class="stakeholder-icon">
+                        ◯
+                    </div>
+
+                    <h3>
+                        Consumers
+                    </h3>
+
+                    <p>
+                        Imported goods become more expensive when the
+                        domestic price rises. Households may have to
+                        pay more or purchase less.
+                    </p>
+
+                    <span class="stakeholder-tag">
+                        PRICE ↑
+                    </span>
+
+                </article>
+
+
+                <!-- PRODUCERS -->
+
+                <article class="stakeholder-card producer-card">
+
+                    <div class="stakeholder-number">
+                        02
+                    </div>
+
+                    <div class="stakeholder-icon">
+                        □
+                    </div>
+
+                    <h3>
+                        Producers
+                    </h3>
+
+                    <p>
+                        Domestic firms receive protection from foreign
+                        competition and may increase production as
+                        the domestic price rises.
+                    </p>
+
+                    <span class="stakeholder-tag">
+                        OUTPUT ↑
+                    </span>
+
+                </article>
+
+
+                <!-- GOVERNMENT -->
+
+                <article class="stakeholder-card government-card">
+
+                    <div class="stakeholder-number">
+                        03
+                    </div>
+
+                    <div class="stakeholder-icon">
+                        +
+                    </div>
+
+                    <h3>
+                        Government
+                    </h3>
+
+                    <p>
+                        The state collects tariff revenue on imported
+                        units, creating a source of public revenue.
+                    </p>
+
+                    <span class="stakeholder-tag">
+                        REVENUE ↑
+                    </span>
+
+                </article>
+
+
+                <!-- INTERNATIONAL TRADE -->
+
+                <article class="stakeholder-card trade-card">
+
+                    <div class="stakeholder-number">
+                        04
+                    </div>
+
+                    <div class="stakeholder-icon">
+                        ↔
+                    </div>
+
+                    <h3>
+                        International Trade
+                    </h3>
+
+                    <p>
+                        As domestic prices rise, imported goods become
+                        less competitive and import volumes fall.
+                    </p>
+
+                    <span class="stakeholder-tag">
+                        IMPORTS ↓
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             MODEL NOTES
+        ====================================== -->
+
+        <section class="model-section">
+
+            <div class="model-paper">
+
+
+                <div class="paper-top">
+
+                    <span>
+                        LAB NOTE / 001
+                    </span>
+
+                    <span>
+                        MODEL ASSUMPTIONS
+                    </span>
+
+                </div>
+
+
+                <div class="model-content">
+
+
+                    <div class="model-title">
+
+                        <span class="hand-label">
+                            before you interpret
+                        </span>
+
+                        <h2>
+                            This is a<br>
+                            <em>model,</em> not a forecast.
+                        </h2>
+
+                    </div>
+
+
+                    <div class="model-text">
+
+                        <p>
+                            This simulation uses a deliberately simplified
+                            market. It starts with a world price of
+                            <strong>$100</strong>, domestic production of
+                            <strong>400 units</strong>, and domestic demand
+                            of <strong>1,000 units</strong>.
+                        </p>
+
+                        <p>
+                            As the tariff rises, the model increases
+                            domestic production and reduces demand.
+                            Imports are the difference between demand
+                            and domestic production.
+                        </p>
+
+                        <p>
+                            Real economies are considerably more complex.
+                            Exchange rates, supply chains, retaliation,
+                            employment, firm behaviour and consumer
+                            substitution can all change the outcome.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="model-equations">
+
+
+                    <div>
+
+                        <span>
+                            PRICE
+                        </span>
+
+                        <strong>
+                            WORLD PRICE × (1 + TARIFF)
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            IMPORTS
+                        </span>
+
+                        <strong>
+                            DEMAND − PRODUCTION
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            REVENUE
+                        </span>
+
+                        <strong>
+                            TARIFF × WORLD PRICE × IMPORTS
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             05 — RESEARCH CONNECTION
+        ====================================== -->
+
+        <section class="research-connection">
+
+            <div class="connection-label">
+
+                <span>
+                    05 / FROM MODEL TO HISTORY
+                </span>
+
+            </div>
+
+
+            <div class="connection-grid">
+
+
+                <div>
+
+                    <p class="mono-label">
+                        THE RESEARCH BEHIND THE EXPERIMENT
+                    </p>
+
+                    <h2>
+                        The numbers<br>
+                        have a <em>history.</em>
+                    </h2>
+
+                </div>
+
+
+                <div class="connection-copy">
+
+                    <p>
+                        The simulation is based on the same economic
+                        question explored in the accompanying essay:
+                        what happens when governments use tariffs to
+                        protect domestic production?
+                    </p>
+
+                    <a
+                        href="essay.html"
+                        class="dark-link"
+                    >
+                        READ THE RESEARCH
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             FINAL CTA
+        ====================================== -->
+
+        <section class="final-experiment">
+
+            <div class="final-dots"></div>
+
+            <p class="mono-label">
+                POLICY EXPERIMENT 001 / COMPLETE
+            </p>
+
+            <h2>
+                Now ask a<br>
+                harder question.
+            </h2>
+
+            <p>
+                Who benefits? Who pays? And what happens
+                when another country responds?
+            </p>
+
+
+            <div class="final-actions">
+
+                <a
+                    href="index.html"
+                    class="final-button light-button"
+                >
+                    BACK TO LAB <span>←</span>
+                </a>
+
+                <a
+                    href="essay.html"
+                    class="final-button dark-button"
+                >
+                    READ THE ESSAY <span>↗</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="simulation-footer">
+
+
+        <div class="simulation-footer-top">
+
+            <div class="footer-file">
+
+                <span>
+                    TL / 001
+                </span>
+
+                <span>
+                    POLICY EXPERIMENT
+                </span>
+
+            </div>
+
+
+            <div class="footer-subjects">
+
+                <span>
+                    ECONOMICS
+                </span>
+
+                <span>
+                    TRADE
+                </span>
+
+                <span>
+                    POLICY
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-brand">
+
+            <div class="footer-brand-main">
+                tariff lab<span>.</span>
+            </div>
+
+            <div class="footer-hand">
+                making economics visible
+            </div>
+
+        </div>
+
+
+        <div class="simulation-footer-bottom">
+
+            <span>
+                END OF EXPERIMENT / 001
+            </span>
+
+
+            <div class="footer-bottom-links">
+
+                <a href="index.html">
+                    LAB HOME ↗
+                </a>
+
+                <a href="essay.html">
+                    RESEARCH ↗
+                </a>
+
+            </div>
+
+
+            <span>
+                2026
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         SELF-CONTAINED SIMULATION SCRIPT
+         ========================================= -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const slider = document.getElementById("tariffSlider");
+
+            if (!slider) {
+                console.error("Tariff slider not found.");
+                return;
+            }
+
+
+            /* -------------------------------------
+               ELEMENTS
+            ------------------------------------- */
+
+            const tariffValue =
+                document.getElementById("tariffValue");
+
+            const price =
+                document.getElementById("price");
+
+            const production =
+                document.getElementById("production");
+
+            const imports =
+                document.getElementById("imports");
+
+            const revenue =
+                document.getElementById("revenue");
+
+            const policyMessage =
+                document.getElementById("policyMessage");
+
+            const boardTariff =
+                document.getElementById("boardTariff");
+
+            const priceBar =
+                document.getElementById("priceBar");
+
+            const productionBar =
+                document.getElementById("productionBar");
+
+            const importsBar =
+                document.getElementById("importsBar");
+
+            const priceBarValue =
+                document.getElementById("priceBarValue");
+
+            const productionBarValue =
+                document.getElementById("productionBarValue");
+
+            const importsBarValue =
+                document.getElementById("importsBarValue");
+
+            const resetButton =
+                document.getElementById("resetSimulation");
+
+
+            /* -------------------------------------
+               MODEL
+            ------------------------------------- */
+
+            const WORLD_PRICE = 100;
+
+            const BASE_PRODUCTION = 400;
+
+            const BASE_DEMAND = 1000;
+
+
+            /* -------------------------------------
+               NUMBER FORMAT
+            ------------------------------------- */
+
+            function formatNumber(number) {
+
+                return Math.round(number)
+                    .toLocaleString();
+
+            }
+
+
+            /* -------------------------------------
+               UPDATE SIMULATION
+            ------------------------------------- */
+
+            function updateSimulation() {
+
+                const tariffPercent =
+                    Number(slider.value);
+
+                const tariff =
+                    tariffPercent / 100;
+
+
+                /*
+                    Domestic price
+                    = world price × (1 + tariff)
+                */
+
+                const domesticPrice =
+                    WORLD_PRICE * (1 + tariff);
+
+
+                /*
+                    Production rises as
+                    the domestic price rises.
+                */
+
+                const domesticProduction =
+                    BASE_PRODUCTION + (tariff * 400);
+
+
+                /*
+                    Demand falls as
+                    the domestic price rises.
+                */
+
+                const domesticDemand =
+                    BASE_DEMAND - (tariff * 300);
+
+
+                /*
+                    Imports =
+                    demand − production
+                */
+
+                const importQuantity =
+                    Math.max(
+                        domesticDemand -
+                        domesticProduction,
+                        0
+                    );
+
+
+                /*
+                    Government revenue
+                    = tariff × world price × imports
+                */
+
+                const governmentRevenue =
+                    tariff *
+                    WORLD_PRICE *
+                    importQuantity;
+
+
+                /* ---------------------------------
+                   MAIN NUMBERS
+                --------------------------------- */
+
+                tariffValue.textContent =
+                    tariffPercent;
+
+                price.textContent =
+                    "$" +
+                    Math.round(domesticPrice);
+
+                production.textContent =
+                    formatNumber(domesticProduction) +
+                    " units";
+
+                imports.textContent =
+                    formatNumber(importQuantity) +
+                    " units";
+
+                revenue.textContent =
+                    "$" +
+                    formatNumber(governmentRevenue);
+
+
+                /* ---------------------------------
+                   MARKET BOARD
+                --------------------------------- */
+
+                if (boardTariff) {
+
+                    boardTariff.textContent =
+                        tariffPercent + "%";
+
+                }
+
+
+                /* ---------------------------------
+                   BAR WIDTHS
+                --------------------------------- */
+
+                const priceWidth =
+                    Math.min(
+                        (domesticPrice / 150) * 100,
+                        100
+                    );
+
+                const productionWidth =
+                    Math.min(
+                        (domesticProduction / 600) * 100,
+                        100
+                    );
+
+                const importsWidth =
+                    Math.min(
+                        (importQuantity / 600) * 100,
+                        100
+                    );
+
+
+                if (priceBar) {
+
+                    priceBar.style.width =
+                        priceWidth + "%";
+
+                }
+
+
+                if (productionBar) {
+
+                    productionBar.style.width =
+                        productionWidth + "%";
+
+                }
+
+
+                if (importsBar) {
+
+                    importsBar.style.width =
+                        importsWidth + "%";
+
+                }
+
+
+                /* ---------------------------------
+                   BAR VALUES
+                --------------------------------- */
+
+                if (priceBarValue) {
+
+                    priceBarValue.textContent =
+                        "$" +
+                        Math.round(domesticPrice);
+
+                }
+
+
+                if (productionBarValue) {
+
+                    productionBarValue.textContent =
+                        formatNumber(domesticProduction);
+
+                }
+
+
+                if (importsBarValue) {
+
+                    importsBarValue.textContent =
+                        formatNumber(importQuantity);
+
+                }
+
+
+                /* ---------------------------------
+                   POLICY MESSAGE
+                --------------------------------- */
+
+                if (policyMessage) {
+
+                    if (tariffPercent === 0) {
+
+                        policyMessage.textContent =
+                            "No tariff. Domestic consumers can buy at the world price.";
+
+                    }
+
+                    else if (tariffPercent <= 10) {
+
+                        policyMessage.textContent =
+                            "A relatively small tariff raises the domestic price while providing some protection to domestic producers.";
+
+                    }
+
+                    else if (tariffPercent <= 25) {
+
+                        policyMessage.textContent =
+                            "The higher tariff increases domestic production but reduces imports and raises the price paid by consumers.";
+
+                    }
+
+                    else if (tariffPercent <= 40) {
+
+                        policyMessage.textContent =
+                            "A substantial tariff gives domestic producers more protection, while consumers face higher prices and imports fall further.";
+
+                    }
+
+                    else {
+
+                        policyMessage.textContent =
+                            "At this level, the tariff strongly restricts imports. Domestic production rises, but the price increase is substantial.";
+
+                    }
+
+                }
+
+
+                /* ---------------------------------
+                   SLIDER VISUAL PROGRESS
+                --------------------------------- */
+
+                const progress =
+                    (tariffPercent / 50) * 100;
+
+
+                slider.style.background =
+                    "linear-gradient(" +
+                    "to right, " +
+                    "var(--lime) 0%, " +
+                    "var(--lime) " +
+                    progress +
+                    "%, " +
+                    "var(--cream) " +
+                    progress +
+                    "%, " +
+                    "var(--cream) 100%" +
+                    ")";
+
+            }
+
+
+            /* -------------------------------------
+               SLIDER EVENTS
+            ------------------------------------- */
+
+            slider.addEventListener(
+                "input",
+                updateSimulation
+            );
+
+            slider.addEventListener(
+                "change",
+                updateSimulation
+            );
+
+
+            /* -------------------------------------
+               RESET
+            ------------------------------------- */
+
+            if (resetButton) {
+
+                resetButton.addEventListener(
+                    "click",
+                    function () {
+
+                        slider.value = 0;
+
+                        updateSimulation();
+
+                    }
+                );
+
+            }
+
+
+            /* -------------------------------------
+               INITIAL STATE
+            ------------------------------------- */
+
+            updateSimulation();
+
+        });
+
+    </script>
+
+</body>
+</html>
