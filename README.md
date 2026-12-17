@@ -8,6 +8,8 @@ Through an interactive simulation, users can experiment with tariff levels and e
 
 **Explore the project:** [Tariff Lab](https://tarifflab.netlify.app)
 
+
+
 ---
 
 ## § The Idea
